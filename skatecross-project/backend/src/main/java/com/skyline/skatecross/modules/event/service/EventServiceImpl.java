@@ -2,7 +2,7 @@ package com.skyline.skatecross.modules.event.service;
 
 import com.skyline.skatecross.modules.assignment.entity.EventAssignment;
 import com.skyline.skatecross.modules.assignment.repository.EventAssignmentRepository;
-import com.skyline.skatecross.modules.category.dto.CategoryCreateRequestDto;
+// import com.skyline.skatecross.modules.category.dto.CategoryCreateRequestDto;
 import com.skyline.skatecross.modules.category.dto.EventCategoryCreateRequestDto;
 import com.skyline.skatecross.modules.category.entity.Category;
 import com.skyline.skatecross.modules.category.mapper.CategoryMapper;
