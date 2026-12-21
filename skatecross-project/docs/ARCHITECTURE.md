@@ -1,58 +1,45 @@
-# Arsitektur skeleton
+# Arsitektur aplikasi
 
-## 1. Frontend dan backend
+## Susunan aplikasi
 
-```text
-Browser React / Desktop React+Tauri (nanti)
-               |
-          HTTPS / JSON
-               |
-       Spring Boot REST API
-          (satu aplikasi)
-               |
-      PostgreSQL di server
-```
+React/TypeScript digunakan oleh web dan Tauri Windows. Kedua klien mengakses satu Spring Boot REST API melalui HTTPS. PostgreSQL dan integrasi Midtrans berada di belakang API. Tauri hanya membundel frontend dan izin native yang dibutuhkan untuk membuka pembayaran di browser.
 
-Backend berarsitektur **Modular Monolith (package by feature)**: semua fitur satu deployable JAR,
-tetapi paket `modules/auth`, `modules/role`, `modules/event`, dan seterusnya terpisah.
+Backend berupa **modular monolith**, satu deployable JAR dengan package berdasarkan fitur. Tidak ada kebutuhan message broker atau pemisahan microservice untuk alur KKP ini.
 
-## 2. Lapisan di modul
+## Modul
 
-```text
-React -> Controller -> Service -> Repository -> Database
-                             |           |
-                            DTO        Entity
-                             \--- Mapper --/
-```
+| Modul | Tanggung jawab |
+|---|---|
+| `auth`, `user`, `role` | Akun, JWT, BCrypt, role dan permission |
+| `event`, `category`, `assignment` | Event/kategori dan penugasan petugas |
+| `rundown` | Draf agenda, pemeriksaan benturan, pengajuan dan persetujuan |
+| `registration` | PIC, atlet, kategori yang diikuti, validasi usia/jenis kelamin/kuota |
+| `discount`, `billing` | Diskon yang dikonfigurasi, snapshot tarif dan rincian tagihan |
+| `payment` | Checkout Midtrans, verifikasi notifikasi dan pencatatan status |
+| `ticket`, `checkin` | QR bertanda tangan dan kehadiran hari event |
 
-- `controller`: endpoint HTTP, validasi request, HTTP status.
-- `service`: orkestrasi business logic, aturan domain dan transaksi.
-- `repository`: query database melalui Spring Data JPA atau query yang diperlukan.
-- `entity`: JPA model tabel database (`javax.persistence.*` pada Spring Boot 2.7).
-- `dto`: model request dan response, berbeda dari Entity.
-- `mapper`: konversi DTO ke Entity atau sebaliknya.
+Controller menerima/menvalidasi request dan mendelegasikan pekerjaan ke service. Entity JPA tidak dikirim langsung sebagai respons API. Modul lama menggunakan repository JPA; alur transaksi baru menggunakan SQL terparameterisasi melalui JdbcTemplate untuk penguncian eksplisit. Service koordinasi memanggil service fitur lain, misalnya Registration → Billing → Ticket.
 
-Jangan expose Entity langsung ke API, jangan menaruh business logic di Controller,
-dan jangan membiarkan modul lain mengakses Repository milik modul tertentu.
+## Integritas transaksi
 
-## 3. Komunikasi dan transaksi
+- Nomor pendaftaran dan kuota dilindungi kunci baris event/kategori. Tarif dibaca dari database, tidak dipercaya dari request klien.
+- Seluruh perubahan PIC, pendaftaran, atlet, keikutsertaan dan tagihan berada dalam satu transaksi. Validasi gagal membatalkan seluruh perubahan.
+- Checkout terlebih dahulu menyimpan referensi percobaan pembayaran secara transaksional. Pemanggilan jaringan Midtrans dilakukan di luar transaksi database; retry memakai percobaan aktif yang sama.
+- Notifikasi harus lulus pemeriksaan signature dan pemeriksaan ulang status Midtrans. Nominal dicocokkan dengan percobaan pembayaran tersimpan.
+- Konfirmasi pembayaran, tagihan lunas, pendaftaran terkonfirmasi dan penerbitan QR disimpan bersama. Notifikasi berulang tidak menggandakan efek. Signature tidak digunakan sebagai token login.
+- Tiket memuat HMAC dengan namespace check-in; database menyimpan hash token. Token JWT tidak dapat digunakan sebagai QR. Pergantian kunci JWT juga mengubah token QR pada implementasi awal ini, sehingga kunci tersebut harus dikelola sebagai kunci persisten.
+- Check-in memeriksa tanggal event dalam zona Asia/Jakarta, pembayaran lunas, kepemilikan event dan token/validasi manual. Unique constraint memastikan satu kehadiran per pendaftaran.
 
-Modul yang membutuhkan fitur modul lain memanggil Service antarmodul.
-Untuk menulis beberapa tabel dalam satu operasi, buat service orkestrasi dengan `@Transactional`.
+## Akses
 
-## 4. Keputusan RBAC
+`roles` + `role_access` + `users.role_id` tetap digunakan; tidak ada tabel `pages`. Permission fitur dan penugasan event diperiksa di backend. SUPER_ADMIN memiliki akses administrasi global. Penugasan kategori tidak otomatis memberikan kewenangan seluruh event. Peserta hanya membuka pendaftaran yang terhubung ke `participant_pics.user_id` miliknya. Pelaku pengajuan/persetujuan diambil dari JWT, bukan dari ID yang dikirim klien.
 
-- `roles`: nama/kode role.
-- `role_access`: `role_id`, `page_key`, `can_view`, `can_create`, `can_edit`, `can_delete`, `can_approve`.
-- `users.role_id`: per user satu role utama pada desain awal.
-- Tidak membuat tabel `pages`.
-- Permission halaman tidak menggantikan pengecekan `event_assignments` untuk batas kewenangan pada event tertentu.
-- Validasi otorisasi wajib dilakukan di backend Spring Security, bukan hanya sembunyikan menu frontend.
+Frontend menyimpan token selama sesi tab. Tombol dan menu membantu navigasi; keputusan akses selalu ditentukan backend. Kunci JWT, Midtrans dan PostgreSQL hanya ada dalam konfigurasi backend. Build desktop menggunakan CSP untuk origin API yang dipilih serta izin opener terbatas pada domain checkout Midtrans.
 
-## 5. Batas skeleton
+## Data dan cakupan
 
-- Belum dibuat 34 tabel ERD awal + 2 tabel RBAC secara fisik.
-- Belum ada Entity JPA / Repository nyata, login, token, ataupun Rule Access yang aktif.
-- Health API merupakan contoh nyata Controller, Service, dan DTO agar layering dapat dilihat dan dijalankan.
-- Endpoint lain baru dibuat setelah migrasi database dan keputusan akses disepakati.
-- Tauri belum dipasang, karena frontend React digunakan bersama oleh versi web dan desktop online.
+Flyway memelihara migrasi berurutan. V1–V11 tidak diubah; V12 menambahkan relasi akun PIC, konfigurasi diskon, serta subtotal/potongan pada invoice. Hibernate tidak membuat/mengubah tabel otomatis.
+
+Ini implementasi alur wajib KKP. Skema eliminasi, verifikasi hasil, Cup, izin kategori, pra-race dan laporan yang sudah tersedia belum berarti fitur tersebut sudah bisa dipakai melalui aplikasi. Status implementasi dan cara menjalankan ada di [RUNNING.md](RUNNING.md).
+
+Java 8 dan Spring Boot 2.7.18 dipertahankan agar cocok dengan kode proyek yang sudah ada. Dukungan OSS Spring Boot 2.x sudah berakhir; pembaruan stack perlu direncanakan sebelum deployment produksi. Acuan: [pengumuman Spring Boot 2.7.18](https://spring.io/blog/2023/11/23/spring-boot-2-7-18-available-now/).

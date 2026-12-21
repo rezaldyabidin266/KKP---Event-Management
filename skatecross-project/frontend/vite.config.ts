@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  envDir: fileURLToPath(new URL('../', import.meta.url)),
+  envPrefix: 'VITE_',
   plugins: [react()],
   resolve: {
     alias: {
@@ -13,7 +15,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      '/api': 'http://localhost:8081',
+      '/api': process.env.API_PROXY_TARGET || 'http://localhost:8081',
     },
   },
 });

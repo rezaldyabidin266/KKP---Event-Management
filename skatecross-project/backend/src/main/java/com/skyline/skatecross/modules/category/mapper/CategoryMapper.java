@@ -16,7 +16,7 @@ public class CategoryMapper {
         category.setName(dto.getName());
         category.setMinAge(dto.getMinAge());
         category.setMaxAge(dto.getMaxAge());
-        category.setGender(dto.getGender().toUpperCase());
+        category.setGender("PUTRA".equalsIgnoreCase(dto.getGender()) ? "MALE" : "FEMALE");
         category.setFee(dto.getFee());
         category.setQuota(dto.getQuota());
         category.setCupSize(dto.getCupSize());

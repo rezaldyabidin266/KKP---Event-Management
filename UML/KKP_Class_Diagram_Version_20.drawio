@@ -1,0 +1,883 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="cd20-1" name="Hak Akses dan Penugasan">
+    <mxGraphModel pageWidth="1191" pageHeight="842" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CLASS DIAGRAM | Hak Akses dan Penugasan" style="text;html=1;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="27" width="1121" height="40" />
+        </mxCell>
+        <mxCell id="relation0" source="roles" target="role_access" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.125;entryX=1.0;entryY=0.10526315789473684;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation1" source="roles" target="users" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.125;entryX=0.0;entryY=0.1111111111111111;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation2" source="users" target="event_assignments" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.16666666666666666;entryX=1.0;entryY=0.075;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="780" y="230" />
+              <mxPoint x="780" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation3" source="events" target="event_assignments" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.20227272727272727;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="530" y="160" />
+              <mxPoint x="400" y="160" />
+              <mxPoint x="400" y="430" />
+              <mxPoint x="470" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="role_access" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;RoleAccess&lt;/div&gt;&lt;div style=&quot;height:124.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- pageKey: String&lt;/div&gt;&lt;div&gt;- canView: Boolean&lt;/div&gt;&lt;div&gt;- canCreate: Boolean&lt;/div&gt;&lt;div&gt;- canEdit: Boolean&lt;/div&gt;&lt;div&gt;- canDelete: Boolean&lt;/div&gt;&lt;div&gt;- canApprove: Boolean&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ diizinkan(action: String): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="200" width="330" height="190" />
+        </mxCell>
+        <mxCell id="roles" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Role&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- code: String&lt;/div&gt;&lt;div&gt;- name: String&lt;/div&gt;&lt;div&gt;- description: String [0..1]&lt;/div&gt;&lt;div&gt;- active: Boolean&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ cocokKode(code: String): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="200" width="330" height="160" />
+        </mxCell>
+        <mxCell id="users" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Akun&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- fullName: String&lt;/div&gt;&lt;div&gt;- email: String&lt;/div&gt;&lt;div&gt;- passwordHash: String&lt;/div&gt;&lt;div&gt;- active: Boolean&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ cekHakAkses(): Boolean&lt;/div&gt;&lt;div&gt;+ punyaPeran(peran: String): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="200" width="330" height="180" />
+        </mxCell>
+        <mxCell id="event_assignments" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;PenugasanEvent&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- roleCode: String&lt;/div&gt;&lt;div&gt;- isActive: Boolean&lt;/div&gt;&lt;div&gt;- assignedAt: Instant&lt;/div&gt;&lt;div&gt;- category: KategoriLomba [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ cekKewenangan(): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="458" width="330" height="160" />
+        </mxCell>
+        <mxCell id="events" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;EventKompetisi&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="485.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="multiplicity0" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380.0" y="201.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity1" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity2" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="763.0" y="201.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity3" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity4" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="211.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity5" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="763.0" y="473.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity6" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="537.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity7" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="477.0" y="429.0" width="46.0" height="16.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cd20-2" name="Event dan Susunan Acara">
+    <mxGraphModel pageWidth="1191" pageHeight="842" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CLASS DIAGRAM | Event dan Susunan Acara" style="text;html=1;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="27" width="1121" height="40" />
+        </mxCell>
+        <mxCell id="relation0" source="events" target="categories" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.07083333333333333;entryX=0.0;entryY=0.056666666666666664;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation1" source="events" target="rundowns" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.15416666666666667;entryX=0.0;entryY=0.09444444444444444;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="390" y="150" />
+              <mxPoint x="390" y="90" />
+              <mxPoint x="790" y="90" />
+              <mxPoint x="790" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation2" source="rundowns" target="rundown_items" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.20555555555555555;entryX=1.0;entryY=0.07916666666666666;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="790" y="150" />
+              <mxPoint x="790" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation3" source="rundowns" target="rundown_reviews" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.13636363636363635;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="events" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;EventKompetisi&lt;/div&gt;&lt;div style=&quot;height:155.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- eventCode: String&lt;/div&gt;&lt;div&gt;- name: String&lt;/div&gt;&lt;div&gt;- eventDate: LocalDate&lt;/div&gt;&lt;div&gt;- registrationOpenAt: Instant&lt;/div&gt;&lt;div&gt;- registrationCloseAt: Instant&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;div&gt;- nextRegistrationNo: Long&lt;/div&gt;&lt;div&gt;- createdBy: Akun [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ cekPeriodePendaftaran(): Boolean&lt;/div&gt;&lt;div&gt;+ buatKodePendaftaran(): String&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="113" width="330" height="240" />
+        </mxCell>
+        <mxCell id="categories" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KategoriLomba&lt;/div&gt;&lt;div style=&quot;height:217.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- categoryCode: String&lt;/div&gt;&lt;div&gt;- name: String&lt;/div&gt;&lt;div&gt;- minAge: Short&lt;/div&gt;&lt;div&gt;- maxAge: Short&lt;/div&gt;&lt;div&gt;- gender: String&lt;/div&gt;&lt;div&gt;- fee: BigDecimal&lt;/div&gt;&lt;div&gt;- quota: Integer&lt;/div&gt;&lt;div&gt;- cupSize: Short&lt;/div&gt;&lt;div&gt;- preRaceWindowMinutes: Short&lt;/div&gt;&lt;div&gt;- registrationOpenAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- registrationCloseAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- isActive: Boolean&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ cocokUntuk(a: Atlet, tanggal: LocalDate): Boolean&lt;/div&gt;&lt;div&gt;+ kuotaTersedia(terpakai: Integer): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="113" width="330" height="300" />
+        </mxCell>
+        <mxCell id="rundowns" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;SusunanAcara&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- revisionNumber: Integer&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;div&gt;- submittedAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- submittedBy: Akun [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ tambahAgenda(): void&lt;/div&gt;&lt;div&gt;+ ajukanPersetujuan(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="113" width="330" height="180" />
+        </mxCell>
+        <mxCell id="rundown_items" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Agenda&lt;/div&gt;&lt;div style=&quot;height:171.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- sequenceNo: Integer&lt;/div&gt;&lt;div&gt;- title: String&lt;/div&gt;&lt;div&gt;- phase: String&lt;/div&gt;&lt;div&gt;- startsAt: Instant&lt;/div&gt;&lt;div&gt;- endsAt: Instant&lt;/div&gt;&lt;div&gt;- area: String&lt;/div&gt;&lt;div&gt;- notes: String [0..1]&lt;/div&gt;&lt;div&gt;- category: KategoriLomba [0..1]&lt;/div&gt;&lt;div&gt;- assignedStaff: PenugasanEvent [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ cekKetersediaan(): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="481" width="330" height="240" />
+        </mxCell>
+        <mxCell id="rundown_reviews" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;PersetujuanAcara&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- decision: String&lt;/div&gt;&lt;div&gt;- notes: String [0..1]&lt;/div&gt;&lt;div&gt;- reviewedAt: Instant&lt;/div&gt;&lt;div&gt;- reviewedBy: Akun&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ setujui(): void&lt;/div&gt;&lt;div&gt;+ tolak(catatan: String): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="481" width="330" height="180" />
+        </mxCell>
+        <mxCell id="multiplicity0" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="111.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity1" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380.0" y="133.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity2" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="131.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity3" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="133.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity4" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="131.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity5" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="503.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity6" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="867.0" y="306.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity7" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="867.0" y="452.0" width="46.0" height="16.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cd20-3" name="Pendaftaran Atlet">
+    <mxGraphModel pageWidth="1191" pageHeight="842" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CLASS DIAGRAM | Pendaftaran Atlet" style="text;html=1;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="27" width="1121" height="40" />
+        </mxCell>
+        <mxCell id="relation0" source="participant_pics" target="registrations" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.125;entryX=0.0;entryY=0.10526315789473684;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation1" source="events" target="registrations" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.225;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="410" y="180" />
+              <mxPoint x="470" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation2" source="registrations" target="registration_athletes" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.15789473684210525;entryX=1.0;entryY=0.1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="390" y="230" />
+              <mxPoint x="390" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation3" source="athletes" target="registration_athletes" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.125;entryX=1.0;entryY=0.26666666666666666;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="790" y="220" />
+              <mxPoint x="790" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation4" source="registration_athletes" target="category_entries" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.43333333333333335;entryX=0.0;entryY=0.075;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="390" y="510" />
+              <mxPoint x="390" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation5" source="categories" target="category_entries" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.225;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="660" y="160" />
+              <mxPoint x="780" y="160" />
+              <mxPoint x="780" y="430" />
+              <mxPoint x="860" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="participant_pics" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;PICPeserta&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- fullName: String&lt;/div&gt;&lt;div&gt;- phone: String&lt;/div&gt;&lt;div&gt;- email: String [0..1]&lt;/div&gt;&lt;div&gt;- clubName: String [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ validasiKontak(): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="200" width="330" height="160" />
+        </mxCell>
+        <mxCell id="registrations" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Pendaftaran&lt;/div&gt;&lt;div style=&quot;height:109.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- registrationNumber: Long&lt;/div&gt;&lt;div&gt;- registrationCode: String&lt;/div&gt;&lt;div&gt;- registrationType: String&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;div&gt;- registeredAt: Instant&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ tambahAtlet(a: Atlet): void&lt;/div&gt;&lt;div&gt;+ hitungTagihan(): BigDecimal&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="200" width="330" height="190" />
+        </mxCell>
+        <mxCell id="athletes" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Atlet&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- fullName: String&lt;/div&gt;&lt;div&gt;- birthDate: LocalDate&lt;/div&gt;&lt;div&gt;- gender: String&lt;/div&gt;&lt;div&gt;- clubName: String [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ hitungUsia(pada: LocalDate): Integer&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="200" width="330" height="160" />
+        </mxCell>
+        <mxCell id="registration_athletes" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;AtletPendaftaran&lt;/div&gt;&lt;div style=&quot;height:47.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- pendaftaran: Pendaftaran&lt;/div&gt;&lt;div&gt;- atlet: Atlet&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ validasiAnggota(): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="458" width="330" height="120" />
+        </mxCell>
+        <mxCell id="category_entries" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KeikutsertaanKategori&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- startNumber: Integer [0..1]&lt;/div&gt;&lt;div&gt;- registrationOrder: Long&lt;/div&gt;&lt;div&gt;- entryStatus: String&lt;/div&gt;&lt;div&gt;- feeSnapshot: BigDecimal&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ validasiKategori(): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="458" width="330" height="160" />
+        </mxCell>
+        <mxCell id="events" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;EventKompetisi&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="360.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="categories" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KategoriLomba&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="multiplicity0" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="201.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity1" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity2" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="417.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity3" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="477.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity4" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380.0" y="211.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity5" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="473.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity6" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="201.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity7" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="493.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity8" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="491.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity9" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="473.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity10" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="667.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity11" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="867.0" y="429.0" width="46.0" height="16.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cd20-4" name="Tagihan dan Diskon">
+    <mxGraphModel pageWidth="1191" pageHeight="842" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CLASS DIAGRAM | Tagihan dan Diskon" style="text;html=1;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="27" width="1121" height="40" />
+        </mxCell>
+        <mxCell id="relation0" source="registrations" target="invoices" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.225;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="410" y="160" />
+              <mxPoint x="80" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation1" source="invoices" target="invoice_items" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=diamond;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.08333333333333333;entryX=0.0;entryY=0.125;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation2" source="category_entries" target="invoice_items" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.225;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="660" y="160" />
+              <mxPoint x="470" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation3" source="invoices" target="discount_detail" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=diamond;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.125;entryX=0.0;entryY=0.15384615384615385;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="390" y="230" />
+              <mxPoint x="390" y="180" />
+              <mxPoint x="790" y="180" />
+              <mxPoint x="790" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation4" source="invoices" target="discount_policy" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=open;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.20833333333333334;entryX=0.0;entryY=0.08571428571428572;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="390" y="250" />
+              <mxPoint x="390" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="invoices" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Tagihan&lt;/div&gt;&lt;div style=&quot;height:155.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- invoiceCode: String&lt;/div&gt;&lt;div&gt;- currency: String&lt;/div&gt;&lt;div&gt;- totalAmount: BigDecimal&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;div&gt;- expiresAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- paidAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- /subtotalAmount: BigDecimal&lt;/div&gt;&lt;div&gt;- /discountAmount: BigDecimal&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ hitungTotal(d: KebijakanDiskon): BigDecimal&lt;/div&gt;&lt;div&gt;+ tandaiLunas(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="200" width="330" height="240" />
+        </mxCell>
+        <mxCell id="invoice_items" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;DetailTagihan&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- description: String&lt;/div&gt;&lt;div&gt;- unitPrice: BigDecimal&lt;/div&gt;&lt;div&gt;- quantity: Integer&lt;/div&gt;&lt;div&gt;- lineAmount: BigDecimal&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ hitungSubtotal(): BigDecimal&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="200" width="330" height="160" />
+        </mxCell>
+        <mxCell id="discount_detail" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:48px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;&amp;laquo;value object&amp;raquo;&lt;br/&gt;RincianDiskon&lt;/div&gt;&lt;div style=&quot;height:47.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- amount: BigDecimal {readOnly}&lt;/div&gt;&lt;div&gt;- description: String {readOnly}&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ validUntuk(subtotal: BigDecimal): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="200" width="330" height="130" />
+        </mxCell>
+        <mxCell id="discount_policy" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:48px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;&amp;laquo;interface&amp;raquo;&lt;br/&gt;KebijakanDiskon&lt;/div&gt;&lt;div style=&quot;height:26px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ memenuhiSyarat(p: Pendaftaran): Boolean&lt;/div&gt;&lt;div&gt;+ hitungPotongan(p: Pendaftaran, subtotal: BigDecimal): BigDecimal&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="508" width="330" height="140" />
+        </mxCell>
+        <mxCell id="registrations" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Pendaftaran&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="360.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="category_entries" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KeikutsertaanKategori&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="multiplicity0" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="417.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity1" value="0..1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="87.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity2" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="201.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity3" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity4" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="667.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity5" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="477.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity6" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="211.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity7" value="0..1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cd20-5" name="Pembayaran dan QR">
+    <mxGraphModel pageWidth="1191" pageHeight="842" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CLASS DIAGRAM | Pembayaran dan QR" style="text;html=1;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="27" width="1121" height="40" />
+        </mxCell>
+        <mxCell id="relation0" source="invoices" target="payments" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.225;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="410" y="160" />
+              <mxPoint x="80" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation1" source="payments" target="payment_webhooks" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.07407407407407407;entryX=0.0;entryY=0.08333333333333333;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation2" source="registrations" target="qr_passes" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.225;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="660" y="160" />
+              <mxPoint x="790" y="160" />
+              <mxPoint x="790" y="510" />
+              <mxPoint x="860" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation3" source="payment_service" target="gateway" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=open;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.15384615384615385;entryX=1.0;entryY=0.09230769230769231;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="770" y="220" />
+              <mxPoint x="770" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation4" source="payment_service" target="payments" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=open;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.23076923076923078;entryX=1.0;entryY=0.1111111111111111;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="780" y="230" />
+              <mxPoint x="780" y="180" />
+              <mxPoint x="390" y="180" />
+              <mxPoint x="390" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="payments" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Pembayaran&lt;/div&gt;&lt;div style=&quot;height:202.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- gateway: String&lt;/div&gt;&lt;div&gt;- externalPaymentId: String [0..1]&lt;/div&gt;&lt;div&gt;- externalReference: String [0..1]&lt;/div&gt;&lt;div&gt;- amount: BigDecimal&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;div&gt;- paymentUrl: String [0..1]&lt;/div&gt;&lt;div&gt;- expiresAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- paidAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- merchantReference: String&lt;/div&gt;&lt;div&gt;- paymentMethod: String [0..1]&lt;/div&gt;&lt;div&gt;- idempotencyKey: String [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ verifikasiStatus(): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="200" width="330" height="270" />
+        </mxCell>
+        <mxCell id="payment_webhooks" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;NotifikasiPembayaran&lt;/div&gt;&lt;div style=&quot;height:155.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- gateway: String&lt;/div&gt;&lt;div&gt;- externalEventId: String [0..1]&lt;/div&gt;&lt;div&gt;- signatureValid: Boolean&lt;/div&gt;&lt;div&gt;- processStatus: String&lt;/div&gt;&lt;div&gt;- payload: JsonNode [0..1]&lt;/div&gt;&lt;div&gt;- processedAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- payloadHash: String [0..1]&lt;/div&gt;&lt;div&gt;- eventType: String [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ validasiTandaTangan(): Boolean&lt;/div&gt;&lt;div&gt;+ cekDuplikasi(): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="200" width="330" height="240" />
+        </mxCell>
+        <mxCell id="payment_service" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:48px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;&amp;laquo;service&amp;raquo;&lt;br/&gt;LayananPembayaran&lt;/div&gt;&lt;div style=&quot;height:31.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- gateway: GatewayPembayaran&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ buatPembayaran(t: Tagihan): Pembayaran&lt;/div&gt;&lt;div&gt;+ prosesNotifikasi(n: NotifikasiPembayaran): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="200" width="330" height="130" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:48px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;&amp;laquo;interface&amp;raquo;&lt;br/&gt;GatewayPembayaran&lt;/div&gt;&lt;div style=&quot;height:26px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ buatTransaksi(t: Tagihan): Pembayaran&lt;/div&gt;&lt;div&gt;+ verifikasi(n: NotifikasiPembayaran): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="538" width="330" height="130" />
+        </mxCell>
+        <mxCell id="qr_passes" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;QRPassEvent&lt;/div&gt;&lt;div style=&quot;height:78.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- tokenHash: String&lt;/div&gt;&lt;div&gt;- issuedAt: Instant&lt;/div&gt;&lt;div&gt;- revokedAt: Instant [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ verifikasiToken(): Boolean&lt;/div&gt;&lt;div&gt;+ cabutToken(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="538" width="330" height="160" />
+        </mxCell>
+        <mxCell id="invoices" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Tagihan&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="360.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="registrations" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Pendaftaran&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="multiplicity0" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="417.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity1" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="87.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity2" value="0..1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="201.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity3" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity4" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="667.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity5" value="0..1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="867.0" y="509.0" width="46.0" height="16.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cd20-6" name="Check-in dan Checkpoint">
+    <mxGraphModel pageWidth="1191" pageHeight="842" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CLASS DIAGRAM | Check-in dan Checkpoint" style="text;html=1;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="27" width="1121" height="40" />
+        </mxCell>
+        <mxCell id="relation0" source="registrations" target="opening_checkins" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.20227272727272727;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="280" y="160" />
+              <mxPoint x="80" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation1" source="events" target="checkpoints" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.20227272727272727;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="780" y="430" />
+              <mxPoint x="470" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation2" source="checkpoints" target="checkpoint_groups" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.08;entryX=0.0;entryY=0.13333333333333333;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="790" y="470" />
+              <mxPoint x="790" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation3" source="opening_checkins" target="opening_checkin_athletes" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.10526315789473684;entryX=0.0;entryY=0.2;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation4" source="registration_athletes" target="opening_checkin_athletes" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.20227272727272727;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="530" y="160" />
+              <mxPoint x="470" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation5" source="checkpoint_groups" target="opening_checkin_athletes" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.2;entryX=1.0;entryY=0.2;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="790" y="230" />
+              <mxPoint x="790" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="opening_checkins" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;CheckInEvent&lt;/div&gt;&lt;div style=&quot;height:109.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- method: String&lt;/div&gt;&lt;div&gt;- manualValidationNote: String [0..1]&lt;/div&gt;&lt;div&gt;- checkedInAt: Instant&lt;/div&gt;&lt;div&gt;- checkedInBy: Akun&lt;/div&gt;&lt;div&gt;- qrPass: QRPassEvent [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ validasiManual(catatan: String): Boolean&lt;/div&gt;&lt;div&gt;+ simpanKehadiran(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="200" width="330" height="190" />
+        </mxCell>
+        <mxCell id="opening_checkin_athletes" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;AtletCheckIn&lt;/div&gt;&lt;div style=&quot;height:31.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ tetapkanCheckpoint(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="200" width="330" height="100" />
+        </mxCell>
+        <mxCell id="checkpoint_groups" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KelompokCheckpoint&lt;/div&gt;&lt;div style=&quot;height:78.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- groupCode: String&lt;/div&gt;&lt;div&gt;- targetSize: Integer&lt;/div&gt;&lt;div&gt;- assignedBy: Akun [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ aturKelompok(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="200" width="330" height="150" />
+        </mxCell>
+        <mxCell id="checkpoints" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Checkpoint&lt;/div&gt;&lt;div style=&quot;height:78.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- name: String&lt;/div&gt;&lt;div&gt;- locationDescription: String&lt;/div&gt;&lt;div&gt;- isActive: Boolean&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ cekKetersediaan(): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="458" width="330" height="150" />
+        </mxCell>
+        <mxCell id="registrations" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Pendaftaran&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="235.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="registration_athletes" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;AtletPendaftaran&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="485.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="events" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;EventKompetisi&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="735.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="multiplicity0" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="287.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity1" value="0..1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="87.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity2" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="787.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity3" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="477.0" y="429.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity4" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="763.0" y="451.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity5" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity6" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="201.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity7" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity8" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="537.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity9" value="0..1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="477.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity10" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="211.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity11" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="763.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cd20-7" name="Izin Kategori dan Pra-Race">
+    <mxGraphModel pageWidth="1191" pageHeight="842" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CLASS DIAGRAM | Izin Kategori dan Pra-Race" style="text;html=1;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="27" width="1121" height="40" />
+        </mxCell>
+        <mxCell id="relation0" source="categories" target="category_permission_requests" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.225;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="410" y="160" />
+              <mxPoint x="80" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation1" source="categories" target="category_permissions" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.3613636363636364;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="440" y="180" />
+              <mxPoint x="470" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation2" source="categories" target="races" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.5431818181818182;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="480" y="180" />
+              <mxPoint x="860" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation3" source="races" target="race_participants" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.08333333333333333;entryX=1.0;entryY=0.1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="790" y="220" />
+              <mxPoint x="790" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation4" source="category_entries" target="race_participants" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.225;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="660" y="160" />
+              <mxPoint x="400" y="160" />
+              <mxPoint x="400" y="480" />
+              <mxPoint x="80" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation5" source="race_participants" target="prerace_checks" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.26666666666666666;entryX=0.0;entryY=0.06315789473684211;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="790" y="540" />
+              <mxPoint x="790" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="category_permission_requests" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;PengajuanIzinKategori&lt;/div&gt;&lt;div style=&quot;height:140.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- readinessNotes: String [0..1]&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;div&gt;- requestedAt: Instant&lt;/div&gt;&lt;div&gt;- decidedAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- decisionNotes: String [0..1]&lt;/div&gt;&lt;div&gt;- requestedBy: Akun&lt;/div&gt;&lt;div&gt;- decidedBy: Akun [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ ajukan(): void&lt;/div&gt;&lt;div&gt;+ simpanKeputusan(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="200" width="330" height="230" />
+        </mxCell>
+        <mxCell id="category_permissions" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;IzinKategori&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- effectiveDate: LocalDate&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;div&gt;- unlockedAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- latestRequest: PengajuanIzinKategori [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ bukaKategori(): void&lt;/div&gt;&lt;div&gt;+ kunciKategori(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="200" width="330" height="180" />
+        </mxCell>
+        <mxCell id="races" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Race&lt;/div&gt;&lt;div style=&quot;height:155.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- raceType: String&lt;/div&gt;&lt;div&gt;- heatNumber: Integer [0..1]&lt;/div&gt;&lt;div&gt;- attemptNumber: Integer&lt;/div&gt;&lt;div&gt;- capacity: Integer [0..1]&lt;/div&gt;&lt;div&gt;- scheduledAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- startedAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- preRaceDeadlineAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ mulaiRace(): void&lt;/div&gt;&lt;div&gt;+ jadwalkanUlang(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="200" width="330" height="240" />
+        </mxCell>
+        <mxCell id="race_participants" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;PesertaRace&lt;/div&gt;&lt;div style=&quot;height:47.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- startPosition: Integer&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ setPosisiStart(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="508" width="330" height="120" />
+        </mxCell>
+        <mxCell id="prerace_checks" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KonfirmasiPraRace&lt;/div&gt;&lt;div style=&quot;height:109.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- deadlineAt: Instant&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;div&gt;- checkedAt: Instant&lt;/div&gt;&lt;div&gt;- note: String [0..1]&lt;/div&gt;&lt;div&gt;- checkedBy: Akun&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ konfirmasiSiap(): void&lt;/div&gt;&lt;div&gt;+ tandaiDQ(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="508" width="330" height="190" />
+        </mxCell>
+        <mxCell id="categories" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KategoriLomba&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="360.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="category_entries" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KeikutsertaanKategori&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="multiplicity0" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="417.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity1" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="87.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity2" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="447.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity3" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="477.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity4" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="487.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity5" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="867.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity6" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="201.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity7" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="523.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity8" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="667.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity9" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="87.0" y="479.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity10" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="521.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity11" value="0..1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="523.0" width="37.0" height="16.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cd20-8" name="Hasil dan Laporan Kompetisi">
+    <mxGraphModel pageWidth="1191" pageHeight="842" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CLASS DIAGRAM | Hasil dan Laporan Kompetisi" style="text;html=1;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="27" width="1121" height="40" />
+        </mxCell>
+        <mxCell id="relation0" source="race_participants" target="race_results" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.20227272727272727;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="280" y="160" />
+              <mxPoint x="80" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation1" source="race_results" target="result_reviews" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.07692307692307693;entryX=0.0;entryY=0.1111111111111111;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation2" source="report_service" target="race_results" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=open;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.14285714285714285;entryX=1.0;entryY=0.11538461538461539;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="790" y="220" />
+              <mxPoint x="790" y="180" />
+              <mxPoint x="390" y="180" />
+              <mxPoint x="390" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation3" source="report_service" target="opening_checkins" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=open;strokeColor=#59636E;strokeWidth=1;exitX=0.13636363636363635;exitY=0.0;entryX=0.20227272727272727;entryY=1.0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="860" y="160" />
+              <mxPoint x="530" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation4" source="report_service" target="cup_matches" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=open;strokeColor=#59636E;strokeWidth=1;exitX=0.25757575757575757;exitY=0.0;entryX=0.20227272727272727;entryY=1.0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="900" y="180" />
+              <mxPoint x="780" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="race_results" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;HasilRace&lt;/div&gt;&lt;div style=&quot;height:171.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- attemptNumber: Integer&lt;/div&gt;&lt;div&gt;- recordType: String&lt;/div&gt;&lt;div&gt;- elapsedMs: Long [0..1]&lt;/div&gt;&lt;div&gt;- finishPosition: Short [0..1]&lt;/div&gt;&lt;div&gt;- reviewStatus: String&lt;/div&gt;&lt;div&gt;- notes: String [0..1]&lt;/div&gt;&lt;div&gt;- submittedAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- finalizedAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- reportedBy: Akun&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ simpanDanAjukan(): void&lt;/div&gt;&lt;div&gt;+ perbaikiHasil(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="200" width="330" height="260" />
+        </mxCell>
+        <mxCell id="result_reviews" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;VerifikasiHasil&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- decision: String&lt;/div&gt;&lt;div&gt;- notes: String [0..1]&lt;/div&gt;&lt;div&gt;- reviewedAt: Instant&lt;/div&gt;&lt;div&gt;- reviewer: Akun&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ cekAkunBerbeda(): Boolean&lt;/div&gt;&lt;div&gt;+ setujui(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="200" width="330" height="180" />
+        </mxCell>
+        <mxCell id="report_service" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:48px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;&amp;laquo;service&amp;raquo;&lt;br/&gt;LaporanKompetisi&lt;/div&gt;&lt;div style=&quot;height:26px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ kehadiran(k: KategoriLomba): List&amp;lt;AtletCheckIn&amp;gt;&lt;/div&gt;&lt;div&gt;+ hasil(k: KategoriLomba): List&amp;lt;HasilRace&amp;gt;&lt;/div&gt;&lt;div&gt;+ juara(k: KategoriLomba): List&amp;lt;KeikutsertaanKategori&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="200" width="330" height="140" />
+        </mxCell>
+        <mxCell id="race_participants" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;PesertaRace&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="235.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="opening_checkins" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;CheckInEvent&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="485.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="cup_matches" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;PertandinganCup&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="735.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="multiplicity0" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="287.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity1" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="87.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity2" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="201.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity3" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cd20-9" name="Babak Cup">
+    <mxGraphModel pageWidth="1191" pageHeight="842" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CLASS DIAGRAM | Babak Cup" style="text;html=1;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="27" width="1121" height="40" />
+        </mxCell>
+        <mxCell id="relation0" source="categories" target="cup_brackets" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.20227272727272727;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="280" y="160" />
+              <mxPoint x="80" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation1" source="cup_brackets" target="cup_qualifiers" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.1111111111111111;entryX=0.0;entryY=0.1111111111111111;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation2" source="category_entries" target="cup_qualifiers" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.20227272727272727;exitY=1.0;entryX=0.13636363636363635;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="530" y="160" />
+              <mxPoint x="470" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation3" source="cup_brackets" target="cup_matches" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=1.0;exitY=0.16666666666666666;entryX=0.0;entryY=0.07692307692307693;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="390" y="230" />
+              <mxPoint x="390" y="180" />
+              <mxPoint x="790" y="180" />
+              <mxPoint x="790" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation4" source="cup_matches" target="races" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.13636363636363635;exitY=0.0;entryX=0.20227272727272727;entryY=1.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="860" y="160" />
+              <mxPoint x="780" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="relation5" source="cup_matches" target="cup_match_decisions" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;startFill=1;endArrow=none;strokeColor=#59636E;strokeWidth=1;exitX=0.0;exitY=0.11538461538461539;entryX=1.0;entryY=0.06666666666666667;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="780" y="230" />
+              <mxPoint x="780" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cup_brackets" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;BaganCup&lt;/div&gt;&lt;div style=&quot;height:93.5px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- bracketSize: Short&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;div&gt;- publishedAt: Instant [0..1]&lt;/div&gt;&lt;div&gt;- createdBy: Akun&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ susunPasangan(): void&lt;/div&gt;&lt;div&gt;+ tetapkanJuara(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="200" width="330" height="180" />
+        </mxCell>
+        <mxCell id="cup_qualifiers" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;PesertaLolosCup&lt;/div&gt;&lt;div style=&quot;height:109.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- seedNumber: Integer [0..1]&lt;/div&gt;&lt;div&gt;- qualificationTimeMs: Long [0..1]&lt;/div&gt;&lt;div&gt;- selectedAt: Instant&lt;/div&gt;&lt;div&gt;- sourceResult: HasilRace [0..1]&lt;/div&gt;&lt;div&gt;- selectedBy: Akun&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ validasiKelolosan(): Boolean&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="200" width="330" height="180" />
+        </mxCell>
+        <mxCell id="cup_matches" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;PertandinganCup&lt;/div&gt;&lt;div style=&quot;height:171.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- roundNumber: Short&lt;/div&gt;&lt;div&gt;- matchNumber: Integer&lt;/div&gt;&lt;div&gt;- nextSlot: String [0..1]&lt;/div&gt;&lt;div&gt;- isFinal: Boolean&lt;/div&gt;&lt;div&gt;- status: String&lt;/div&gt;&lt;div&gt;- entryA: KeikutsertaanKategori [0..1]&lt;/div&gt;&lt;div&gt;- entryB: KeikutsertaanKategori [0..1]&lt;/div&gt;&lt;div&gt;- winner: KeikutsertaanKategori [0..1]&lt;/div&gt;&lt;div&gt;- nextMatch: PertandinganCup [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ validasiPasangan(): Boolean&lt;/div&gt;&lt;div&gt;+ tetapkanPemenang(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="200" width="330" height="260" />
+        </mxCell>
+        <mxCell id="cup_match_decisions" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KeputusanJuriCup&lt;/div&gt;&lt;div style=&quot;height:109.0px;box-sizing:border-box;padding:8px 12px;line-height:15.5px;border-bottom:1px solid #142940;&quot;&gt;&lt;div&gt;- id: Long&lt;/div&gt;&lt;div&gt;- decisionCode: String&lt;/div&gt;&lt;div&gt;- reason: String [0..1]&lt;/div&gt;&lt;div&gt;- decidedAt: Instant&lt;/div&gt;&lt;div&gt;- decidedBy: Akun&lt;/div&gt;&lt;div&gt;- winner: KeikutsertaanKategori [0..1]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;padding:8px 12px;line-height:15.5px;&quot;&gt;&lt;div&gt;+ catatKeputusan(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="425" y="528" width="330" height="180" />
+        </mxCell>
+        <mxCell id="categories" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KategoriLomba&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="235.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="category_entries" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;KeikutsertaanKategori&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="485.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="races" value="&lt;div style=&quot;font-family:Arial;font-size:12px;&quot;&gt;&lt;div style=&quot;height:34px;box-sizing:border-box;background:#eff4f9;padding:5px;text-align:center;font-size:13px;font-weight:bold;border-bottom:1px solid #142940;&quot;&gt;Race&lt;/div&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#142940;align=left;verticalAlign=top;spacing=0;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="735.5" y="100" width="220" height="34" />
+        </mxCell>
+        <mxCell id="multiplicity0" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="287.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity1" value="0..1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="87.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity2" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="201.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity3" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity4" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="537.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity5" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="477.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity6" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="373.0" y="211.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity7" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="223.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity8" value="0..1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="867.0" y="171.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity9" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="787.0" y="147.0" width="46.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity10" value="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770.0" y="211.0" width="37.0" height="16.0" />
+        </mxCell>
+        <mxCell id="multiplicity11" value="0..*" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=11;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="763.0" y="543.0" width="37.0" height="16.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

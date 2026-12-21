@@ -1,22 +1,29 @@
 package com.skyline.skatecross.modules.user.dto;
 
 public class UserCreateRequestDTO {
-    
+
     // Frontend: Dropdown / Select box (pilihan role)
+    @javax.validation.constraints.NotNull
     private Long roleId;
-    
+
     // Frontend: Input type="text"
+    @javax.validation.constraints.NotBlank
+    @javax.validation.constraints.Size(max = 160)
     private String fullName;
-    
+
     // Frontend: Input type="email"
+    @javax.validation.constraints.NotBlank
+    @javax.validation.constraints.Email
+    @javax.validation.constraints.Size(max = 254)
     private String email;
-    
+
     // Frontend: Input type="password" (Plain text dari user, di-hash di backend)
+    @javax.validation.constraints.NotBlank
+    @javax.validation.constraints.Size(min = 12, max = 72)
     private String password;
 
     // Konstruktor kosong (Wajib ada agar Spring Boot bisa otomatis melakukan mapping dari JSON)
-    public UserCreateRequestDTO() {
-    }
+    public UserCreateRequestDTO() {}
 
     // --- Getter & Setter ---
 

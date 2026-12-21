@@ -1,0 +1,7 @@
+{
+  "singleQuote": true,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "plugins": ["prettier-plugin-java"],
+  "overrides": [{ "files": "*.java", "options": { "tabWidth": 4 } }]
+}
